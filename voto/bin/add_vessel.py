@@ -19,6 +19,11 @@ def add_vessel_from_ais(csv_in, nrows=0, source="unknown"):
             {"LONGITUDE": "longitude", "LATITUDE": "latitude", "TSTAMP": "datetime"},
             axis=1,
         )
+    elif source == "aiscatcher.org":
+        df = df.rename(
+            {"lon": "longitude", "lat": "latitude", "last_seen": "datetime"},
+            axis=1,
+        )
     if nrows:
         df = df.tail(nrows)
     df["datetime"] = pd.to_datetime(df["datetime"])
@@ -58,6 +63,7 @@ def main():
     ais_files = {
         "aishub.net": Path("/data/vessels/aishub_locs.csv"),
         "aisstream.io": Path("/data/vessels/aisstream_locs.csv"),
+        "aiscatcher.org": Path("/data/vessels/aiscatcher_locs.csv"),
     }
     for ais_source, ais_file in ais_files.items():
         if not ais_file.exists():
